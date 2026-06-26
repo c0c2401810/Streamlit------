@@ -11,7 +11,7 @@ st.write("テキストの練習")
 
 # 画像
 from PIL import Image 
-image = Image.open("data/gakubu-cs_2023_06.jpg")
+image = Image.open("apps/data/gakubu-cs_2023_06.jpg")
 st.image(image)
 
 # テキストボックス
