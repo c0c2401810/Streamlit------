@@ -19,7 +19,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# 【デザイン】視認性に優れたモダン・ダークテーマ
+# 【デザイン】視認性に優れたモダン・ダークテーマ設定
 THEME = {
     "bg": "#0f172a",
     "panel": "#1e293b",
