@@ -823,7 +823,7 @@ def render_dashboard() -> None:
     with left:
         st.markdown(f"<h2 style='color:#38bdf8 !important; margin-bottom: 0px;'>📊 {code} ： {name}</h2>", unsafe_allow_html=True)
         st.subheader("株価終値チャート")
-        st.line_chart(df.set_index("Date")["Close"], color=THEME["accent"])
+        st.line_chart(df.set_index("Date")["Close"].rename("終値"), color=THEME["accent"])
     with right:
         st.subheader("自動テクニカル診断")
         label, message = make_comment(df)
@@ -1019,7 +1019,7 @@ def render_detail() -> None:
     show_ma = st.checkbox("移動平均線 (5日 / 25日) をオーバーレイ", value=True)
     show_volume = st.checkbox("下部に出来高チャートを表示", value=True)
 
-    chart_data = df.set_index("Date")[["Close"]].copy()
+    chart_data = df.set_index("Date")[["Close"]].copy().rename(columns={"Close": "終値"})
     if show_ma:
         chart_data["5日平均"] = df.set_index("Date")["MA5"]
         chart_data["25日平均"] = df.set_index("Date")["MA25"]
